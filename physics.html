@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Lab - Grade 7 & 8
+    With Raysel, Ricardo, Onandro and Jayden Ho! </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+
+        body {
+            background-color: #000c18;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 12, 24, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid #38bdf8;
+        }
+
+
+        .logo { font-size: 1.5rem; font-weight: bold; color: #38bdf8; }
+        .nav-links { list-style: none; display: flex; gap: 2rem; }
+        .nav-links a { text-decoration: none; color: #ffffff; cursor: pointer; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #38bdf8; }
+
+
+        .page-content {
+            display: none;
+            padding: 120px 2rem 60px;
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+
+        .page-content.active { display: flex; flex-direction: column; align-items: center; }
+
+
+        #home {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url(coolo\ black.jpg);
+            justify-content: center;
+            text-align: center;
+        }
+
+
+        .hero-box {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 3rem;
+            border-radius: 10px;
+            border-top: 5px solid #38bdf8;
+        }
+
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+
+        .info-card {
+            background: rgba(0, 20, 40, 0.9);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #38bdf8;
+            margin-bottom: 1rem;
+        }
+
+        .info-pic {
+            display: flex;
+            background: rgba(0, 20, 40, 0.9);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #38bdf8;
+            margin-bottom: 1rem;
+            gap: 10px;
+
+        }
+
+
+        .formula-box {
+            background: #fff;
+            color: #000;
+            padding: 10px;
+            margin: 10px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .info-list {
+            background: rgba(0, 20, 40, 0.9);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #38bdf8;
+            margin-bottom: 1rem;
+        }
+
+        .input-box {
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #38bdf8;
+            background: #000;
+            color: #fff;
+            width: 150px;
+        }
+
+        .center-img {
+            display: block;
+            margin: 0 auto;
+            gap: 10px;
+        }
+        
+
+        .btn {
+            padding: 10px 20px;
+            background: #38bdf8;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+
+        .btn-submit { background: #cc0000; color: #fff; }
+
+
+        .feedback { margin-top: 10px; font-weight: bold; display: block; }
+
+
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+
+
+#bgVideo{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:1;
+  transition:opacity 2s ease;
+  z-index:-1;
+}
+</style>
+</head>
+
+<body>
+
+<video id="bgVideo" muted>
+  <source src="69727-533374268_medium.mp4" type="video/mp4">
+</video>
+
+<script>
+
+window.addEventListener("load", function(){
+
+  const video = document.getElementById("bgVideo");
+
+  video.play();
+
+  let fading = false;
+
+  video.addEventListener("timeupdate", function(){
+
+
+    if(!fading && video.currentTime >= video.duration - 2){
+      
+      fading = true;
+
+      video.style.opacity = 0;
+
+      setTimeout(() => {
+        video.currentTime = 0;
+        video.play();
+        video.style.opacity = 1;
+        fading = false;
+      }, 1500);
+
+    }
+
+  });
+
+});
+
+</script>
+
+    </style>
+</head>
+<body>
+
+
+    <nav>
+        <div class="logo">PHYSICS LAB</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')" id="link-home" class="active">Home</a></li>
+            <li><a onclick="showPage('force')" id="link-force">Force</a></li>
+            <li><a onclick="showPage('sound')" id="link-sound">Sound</a></li>
+        </ul>
+    </nav>
+
+
+    <section id="home" class="page-content active">
+        <div class="hero-box">
+            <h1 style="font-size: 4rem; letter-spacing: 2px;">Force & Momentum and Sound & Waves</h1>
+            <p style="font-size: 1.2rem; margin: 1rem 0;">“The laws of physics is the canvas God laid down on which to paint his masterpiece.” – Dan Brown</p>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn" onclick="showPage('force')">Explore Force & Momentum</button>
+                <button class="btn" onclick="showPage('sound')">Explore Sound</button>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="force" class="page-content" style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?q=80&w=2000');">
+        <div class="container">
+            <div>
+                <div class="info-card">
+                    <h2>Force (F):</h2>
+                    <p>Force is a push or pull. It is calculated by mass times acceleration.</p>
+                    <div class="formula-box">F = m × a</div>
+                </div>
+                <div class="info-card">
+                    <h2>Momentum (p):</h2>
+                    <p>Momentum is the "quantity of motion" an object has.</p>
+                <div class="formula-box" style="background: #eefbff;">p = m × v</div>
+                </div>
+                <div class="info-card">
+                    <img src="Force_Definition.png" class="center-img">
+                </div>
+                <div class="info-card">
+                    <h2>Force Explanation:</h2>
+                    <p>Force is an external push or pull that causes an object to accelerate or change its motion. 
+                        Force is described with Newton’s law. Newton’s first law of motion states that an object at rest will stay at rest unless acted upon by an unbalanced force. 
+                        Newton’s second law of motion states that the acceleration of an object is dependent on the net force acting upon it and its mass. 
+                        Newton’s third law states that for every action, there is an equal and opposite reaction. 
+                        From Newton’s second law we can construct a formula force that equals mass times acceleration. </p>
+                </div>
+                <div class="info-card">
+                    <img src="Force_Types.png" width="275px" height="250px" class="center-img">
+                </div>
+                <div class="info-card">
+                    <h2>Types of Forces</h2>
+                    <p>There are about 8 forces which includes applied force, spring force, drag force, frictional force, normal force, magnetic force, electric force, and gravitational force. 
+                    </p>
+                </div>
+                <div class="info-list">
+                    <h2>Quiz Questions</h2>
+                    <ol>
+                        <li>What is force and how does it affect the motion of an object?</li>
+                        <li>State the formula for force according to Newton’s Second Law of Motion. </li>
+                        <li>What is momentum and what two factors determine its value?</li>
+                        <li>Explain the relationship between force and momentum. </li>
+                        <li>What is a free body diagram and what information does it show?</li>
+                    </ol>
+                </div>
+            </div>
+
+
+            <div>
+                <div class="info-card">
+                    <h2>LETS TRY!</h2>
+                    <p>A soccer player kicks a 0.5 kg ball, reaching an acceleration of 200 m/s².</p>
+                    <p><strong>Calculate the Force applied (N):</strong></p>
+                    <div style="margin-top: 15px;">
+                        <input type="number" id="ans-force" class="input-box" placeholder="...">
+                        <button class="btn btn-submit" onclick="checkAnswer('force')">Submit</button>
+                        <span id="feedback-force" class="feedback"></span>
+                    </div>
+                </div>
+                    <div class="info-card">
+                    <img src="Momentum_Definition.png" class="center-img">
+                    </div>
+                <div class="info-card">
+                    <h2>Momentum Explanation</h2>
+                    <p>
+                        Momentum is a measure of the motion of an object and is defined as the product of an object’s mass and velocity. 
+                        Momentum is mass multiplied by velocity. 
+                        A heavier or faster object has a greater momentum, making it harder to stop or change its motion.
+                    </p>
+                </div>
+                <div class="info-card">
+                    <img src="Momentum_Formula.png" width="350px" height="250px" class="center-img">
+                </div>
+                <div class="info-card">
+                    <h2>Relationship between Force and Momentum</h2>
+                    <p>
+                      Newton’s second law of motion states that force equals mass times acceleration. 
+                      Mass times acceleration can be expressed as change in momentum divided by time or rate of change of momentum. 
+                    </p>
+                </div>
+                <div class="info-card">
+                    <img src="Free_Body_Diagram.png" class="center-img">
+                </div>
+                <div class="info-card">
+                    <h2>Free Body Diagram</h2>
+                    <p>
+                      A free body diagram is a simplified illustration that shows an object or a free body isolated from its environment, with all the forces acting on it represented as arrows. 
+                      The length of each arrow indicates the magnitude of the force, while the direction of the arrow shows the direction in which the force is acting. 
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+  <section id="sound" class="page-content" style="background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=2000');">
+
+<div class="container">
+
+<div>
+    <div class="info-card">
+        <h2>Waves:</h2>
+        <p>Waves transfer energy without transferring matter.</p>
+        <div class="formula-box">v = f × λ</div>
+    </div>
+
+    <div class="info-pic">
+        <img src="Longitudinal Wave.png" width="300px" height="200px">
+        <img src="Transverse Wave.png" width="300px" height="200px">
+    </div>
+
+    <div class="info-card">
+        <h2>Propagation</h2>
+        <p>Sound travels as a longitudinal wave, meaning the particles of the medium move parallel to the direction of the wave’s travel. 
+            This is different from transverse waves, where the motion is perpendicular to the direction of propagation.
+            Wave propagation refers to the movement and transmission of waves.
+            Aside from longitudinal waves and transverse waves, mechanical waves and electromagnetic waves are also included but on different conditions and terms. 
+        </p>
+    </div>
+    
+    <div class="info-card">
+        <img src="medium of sound.jpg" width="325px" height="250px" class="center-img">
+    </div>
+
+    <div class="info-card">
+        <h2>Medium</h2>
+        <p>Sound requires a medium to travel through; it cannot propagate in a vacuum. 
+            The speed of sound varies depending on the medium, being faster in solids than in liquids and faster in liquids than in gases. 
+            Medium is the material that allows energy, waves, or particles to propagate. 
+        </p>
+    </div>
+    <div class="info-list">
+        <h2>Quiz Questions</h2>
+        <ol>
+            <li>What is vibration and how does it produce sound?</li>
+            <li>What type of wave is a sound wave and how do the particles move in this wave?</li>
+            <li>Why does sound need a medium to travel, and how does the medium affect the speed of sound?</li>
+            <li>What is frequency and how does it affect the pitch of a sound?</li>
+            <li>What is amplitude and how does it relate to the loudness of a sound?</li>
+        </ol>
+    </div>
+    <div>
+        <iframe width="325" height="200" 
+        src="https://www.youtube.com/embed/XY0RJu4sDHk" title="Transverse and Longitudinal Waves" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+        </iframe>
+        <iframe width="325" height="200" src="https://www.youtube.com/embed/DSz4ZILAneQ" title="Wavelength, Frequency, Energy, Speed, Amplitude, Period Equations &amp; Formulas - Chemistry &amp; Physics" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</div>
+<div>
+    <div class="info-card">
+        <h2>LETS TRY!</h2>
+        <p>A sound wave has a frequency (f) of 100 Hz and a wavelength (λ) of 3.4 meters.</p>
+        <p><strong>Calculate the Wave Speed (v) in m/s:</strong></p>
+
+        <div style="margin-top: 15px;">
+            <input type="number" id="ans-sound" class="input-box" placeholder="...">
+            <button class="btn btn-submit" onclick="checkAnswer('sound')">Submit</button>
+            <span id="feedback-sound" class="feedback"></span>
+        </div>
+    </div>
+    <div class="info-card">
+        <img src="vibration.png">
+    </div>
+    <div class="info-card">
+        <h2>Vibrations:</h2>
+        <p>Sound begins with a vibration, which is a back and forth motion of particles in an object. 
+            Vibration is defined as a periodic motion that occurs when a system is displaced from its equilibrium position and allowed to respond to the force that restores it. 
+            This can be proved using a pendulum. 
+        </p>
+    </div>
+    <div class="info-pic">
+        <img src="Frequency.png" width="375px" height="250px" class="center-img">
+        <img src="Wave Diagram.webp"width="375px" height="250px">
+    </div>
+    <div class="info-card">
+        <h2>Frequency</h2>
+        <p>
+          This refers to how many times the wave oscillates per second, measured in Hertz. 
+          Frequency determines the pitch of the sound, higher frequencies produce higher pitches, while lower frequencies produce lower pitches. 
+          For waves, it is the number of waves passing a fixed point per second.   
+        </p>
+        <br>
+        <h2>Amplitude</h2>
+        <p>
+            This is the height of the wave, which relates to the loudness or intensity of the sound. 
+            Greater amplitude means a louder sound. Amplitude refers to the greatest distance a point on a vibrating or oscillating system moves from its rest or equilibrium position. 
+            For a pendulum, this is half the total distance the bob travels from one extreme to the other. 
+            In waves, amplitude measures the maximum displacement of particles in the medium, for longitudinal waves, or the maximum displacement of the wave itself, for transverse waves, from equilibrium. 
+        </p>
+        <br>
+        <h2>Wavelength</h2>
+        <p>
+            Wavelength is the distance between successive crests of a wave, which is inversely related to frequency. 
+            Shorter wavelengths correspond to higher frequencies. 
+            Wavelength is the distance over which a wave’s shape repeats, such as from crest to crest or trough to trough in a transverse wave, or from compression to compression in a longitudinal wave. 
+        </p>
+    </div>
+</div>
+
+</div>
+</section>
+
+    <script>
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+           
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('link-' + pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+
+        function checkAnswer(type) {
+            let userVal, correctVal, feedbackEl;
+
+
+            if (type === 'force') {
+                userVal = document.getElementById('ans-force').value;
+                correctVal = 100; // 0.5 * 200
+                feedbackEl = document.getElementById('feedback-force');
+            } else if (type === 'sound') {
+                userVal = document.getElementById('ans-sound').value;
+                correctVal = 340; // 100 * 3.4
+                feedbackEl = document.getElementById('feedback-sound');
+            }
+
+
+            if (userVal == correctVal) {
+                feedbackEl.style.color = "#00ff00";
+                feedbackEl.innerHTML = "Correct! Well done.";
+            } else {
+                feedbackEl.style.color = "#ff3333";
+                feedbackEl.innerHTML = "Incorrect. Try again!";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
